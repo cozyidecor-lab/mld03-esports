@@ -28,15 +28,27 @@
         ".read": true,
         "$id": {
           ".write": true,
-          ".validate": "newData.child('name').isString() && newData.child('name').val().length <= 16 && newData.child('pin').isString() && (!data.exists() || (newData.child('pin').val() == data.child('pin').val() && newData.child('name').val() == data.child('name').val()))",
+          ".validate": "newData.child('name').isString() && newData.child('name').val().length <= 16 && newData.child('pin').isString() && newData.child('pin').val().length <= 100 && (!data.exists() || (newData.child('pin').val() == data.child('pin').val() && newData.child('name').val() == data.child('name').val()))",
           "w": {
-            ".validate": "newData.isNumber() && (!data.exists() || newData.val() == data.val() || newData.val() == data.val() + 1)"
+            ".validate": "newData.isNumber() && (data.exists() ? (newData.val() == data.val() || newData.val() == data.val() + 1) : newData.val() == 0)"
           },
           "l": {
-            ".validate": "newData.isNumber() && (!data.exists() || newData.val() == data.val() || newData.val() == data.val() + 1)"
+            ".validate": "newData.isNumber() && (data.exists() ? (newData.val() == data.val() || newData.val() == data.val() + 1) : newData.val() == 0)"
           },
           "m": {
-            ".validate": "newData.isNumber() && (!data.exists() || newData.val() == data.val() || newData.val() == data.val() + 1)"
+            ".validate": "newData.isNumber() && (data.exists() ? (newData.val() == data.val() || newData.val() == data.val() + 1) : newData.val() == 0)"
+          },
+          "cur": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && (data.exists() || newData.val() == 0)"
+          },
+          "best": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && (data.exists() || newData.val() == 0)"
+          },
+          "mld": {
+            ".validate": "newData.isString() && newData.val().length <= 60"
+          },
+          "verified": {
+            ".validate": "newData.isBoolean()"
           }
         }
       },
@@ -44,7 +56,7 @@
         ".read": true,
         "$k": {
           ".write": "!data.exists()",
-          ".validate": "newData.isString()"
+          ".validate": "newData.isString() && newData.val().length <= 64"
         }
       },
       "invites": {

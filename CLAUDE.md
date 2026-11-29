@@ -246,7 +246,14 @@ a ₹125 loss by leaving (owner's call). Normal full-time wins always count (win
   typing the name, or asked once for older profiles); that player's photo is drawn on all 4 of their discs. Clock/turn timers use Firebase server time. CSS classes use the `fk`
   prefix (Fun Facts owns `ff*` classes). `js/net.js`: shared Firebase connection (likes + game).
   Rules: `firebase-rules.json` (owner pastes them in the Firebase console). Old games (One Touch Football, Flick,
-  Turbo) and the PIN lock were removed.
+  Turbo) and the PIN lock were removed. SECURITY HARDENING (Nov 2026, `firebase-rules.json` — NEEDS WaCky/brother to
+  re-paste in the Firebase console to take effect): `ff/players` now requires w/l/m to START AT 0 on create and only
+  increment by 1 on update (stops fake inflated leaderboard players); `cur`/`best` must be numbers ≥0 (0 on create);
+  `mld` ≤60-char string, `verified` boolean, `pin` ≤100, `ff/names` value ≤64 (size caps vs junk/denial-of-wallet).
+  Nothing else changed — all existing writes (createProfile sets 0s, record() transactions +1, markSelfMember
+  verified/mld) still pass. LIMIT: public static site, so `verified` can still be spoofed (no auth server) — mitigated by
+  the per-opponent cap + owner audit tools, not eliminated. See `SECURITY-AND-BACKUP.md` for the owner checklist (2FA on
+  GitHub/Google/registrar = top priority; Git already backs up the code; Firebase JSON export for the live game data).
 
 ## Adding a finished tournament (the usual job)
 0. S14 Solo Authentic DONE (winner T-REX, runner-up Cijin; Golden Boot T-REX & Rasim tie, Golden Ball T-REX; 75 players,
