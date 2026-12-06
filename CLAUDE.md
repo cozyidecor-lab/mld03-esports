@@ -54,8 +54,9 @@ The `mld-dor` page (app.js) is a LANDING with two edition cards (`dorEd` state: 
   only, owner's call) · Team Tour 5/3 · Co-op 2/1. To add a tour: append rows to LOG/CH/AW (ask WaCky for the FORMAT — it sets
   the champ points). CONFIRMED: Derry MERGED into Vishnu; 'Junaid' (Team Tour) = Junaid Ansari. Engine now runs THROUGH
   S14 Solo Authentic (UCL): T-REX champion (10), Cijin runner-up (8), Top Scorer T-REX & Rasim (1 each), MOTT T-REX (1);
-  current top: Ashik 76.7, Rasim 61.7, Senpai 53.9. STILL PENDING: S14 Co-op / Dream Team / Team Tour (need format +
-  results for each). The D'or uses its own names (Fahiz, Sabith J R, Husnu… may not be in data.js); Manager Trophies
+  current top: Ashik 76.7, Rasim 61.7, Senpai 53.9 (pre-co-op; co-op adds only small champ points). Engine now ALSO
+  includes S14 Co-op CH (Hudaifa/Raziq Winner 2, Pranav CK/Diyan Runner-up 1). STILL PENDING: S14 Dream Team / Team Tour
+  (need format + results for each). The D'or uses its own names (Fahiz, Sabith J R, Husnu… may not be in data.js); Manager Trophies
   NEVER count in the D'or.
 Owner gate (app.js, top): `isOwner()` reads localStorage `mld_owner==='1'`. Owner unlocks a phone ONCE by opening
 `?owner=<key>` (hash checked against `OWNER_HASH`, then the param is stripped from the URL); `?owner=off` clears it.
@@ -259,7 +260,12 @@ a ₹125 loss by leaving (owner's call). Normal full-time wins always count (win
 0. S14 Solo Authentic DONE (winner T-REX, runner-up Cijin; Golden Boot T-REX & Rasim tie, Golden Ball T-REX; 75 players,
    36 new added incl T-REX, Hudaifa, Sheheel, Akmar). Poster at images/tournaments/s14-solo-authentic-champion-trex.jpg
    (tours.js A:14 + top of Home). S14 Authentic log rows have no club except T-REX=Juventus (owner can send clubs later).
-   PENDING: S14 Co-op/Dream Team/Team Tour still to come; add season-wide awards (seasonAwards) only when ALL four finish.
+   S14 CO-OP DONE (Dec 2026): 36 teams, winner **Noob United** = Hudaifa & Raziq (`[14,"C",…,"Player Trophy"]`), runner-up
+   **Odin** = Pranav CK & Diyan (`Runner-up`); 36 rows appended to `coop`; pt+1 for the two winners, ru+1 for the two
+   runners-up; home.js SEASON_NOW Co-op set `stage:'done'`; dor.js got the co-op CH rows (2/1). 5 NEW co-op-only players
+   added as names only (NOT in `players`, like S13's Flento/Najil): **Aman, Navaneeth, Muhammed, Abhiram, Ozcar** — owner
+   may want these spellings/membership confirmed. Co-op poster PENDING (owner will send; then add PHOTOS.C[14] in tours.js).
+   STILL PENDING: S14 Dream Team/Team Tour; add season-wide awards (seasonAwards) only when ALL four finish.
    Co-op S13 new players still only in Co-op (no individual stats): Najil, Rizan (NOT Razin), Flento, Mandhuu (Co-op "Adarsh",
    renamed; NOT the existing Adarsh). Co-op "Sahad" = Goal Wol ve; Karthik = Karthik G. Pranav S2: Italy row is Pranav, France
    row is an unknown other Pranav (owner: leave both).

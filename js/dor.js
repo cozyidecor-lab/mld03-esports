@@ -77,6 +77,7 @@
   const CH=[
     ['Rounds+KO','Ashik','Winner',8],['Rounds+KO','Farza','Runner-up',5],
     ['Co-op','Siyan','Winner',2],['Co-op','Harris','Winner',2],['Co-op','Millaj','Runner-up',1],['Co-op','Junaid Ansari','Runner-up',1],
+    ['Co-op','Hudaifa','Winner',2],['Co-op','Raziq','Winner',2],['Co-op','Pranav CK','Runner-up',1],['Co-op','Diyan','Runner-up',1],
     ['Swiss','Rashid','1st',10],['Swiss','Ig Ezio','2nd',8],['Swiss','Sreedev','3rd',6],['Swiss','Vishnu','4th',4],['Swiss','Rasim','5th',2],
     ['Team Tour','Bilal','Winner',5],['Team Tour','Rasim','Winner',5],['Team Tour','Senpai','Winner',5],['Team Tour','Nahyan','Winner',5],
     ['Team Tour','Akshay','Winner',5],['Team Tour','Arun','Winner',5],['Team Tour','Sabith','Winner',5],['Team Tour','Shahid KT','Winner',5],
