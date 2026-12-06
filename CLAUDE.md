@@ -264,7 +264,9 @@ a ₹125 loss by leaving (owner's call). Normal full-time wins always count (win
    S14 CO-OP DONE (Dec 2026): 36 teams, winner **Noob United** = Hudaifa & Raziq (`[14,"C",…,"Player Trophy"]`), runner-up
    **Odin** = Pranav CK & Diyan (`Runner-up`); 36 rows appended to `coop`; pt+1 for the two winners, ru+1 for the two
    runners-up; home.js SEASON_NOW Co-op set `stage:'done'`; dor.js got the co-op CH rows (2/1); poster added
-   (`images/tournaments/s14-coop-champions-hudaifa-raziq.jpg`, wired in tours.js `PHOTOS.C[14]`). 5 NEW co-op-only players
+   (`images/tournaments/s14-coop-champions-hudaifa-raziq.jpg`, wired in tours.js `PHOTOS.C[14]` AND added as a Home
+   `.poster.champ` figure in index.html, top of the home list). REMINDER: a finished tournament's champion poster goes in
+   BOTH places — tours.js `PHOTOS` and a Home `<figure class="poster champ" data-go="…">` in index.html. 5 NEW co-op-only players
    added as names only (NOT in `players`, like S13's Flento/Najil): **Aman, Navaneeth, Muhammed, Abhiram, Ozcar** — owner
    may want these spellings/membership confirmed.
    STILL PENDING: S14 Dream Team/Team Tour; add season-wide awards (seasonAwards) only when ALL four finish.
