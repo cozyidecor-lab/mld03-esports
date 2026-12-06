@@ -157,8 +157,9 @@ challenges).
   "F2P" icon; played with only standard/trending/featured/highlight cards, no epics; photo `images/side-quests/f2p-challenge.jpg`)
   and **Mandhi Challenge** (`kind:'mandhi'`, 🐔 icon; ~70 quick RO8 tournaments in one week; photo `mandi-challenge.jpg`).
   `sideView` renders them as a tap-to-expand ACCORDION (`[data-questtoggle]` toggles `.quest.open`). `sideQuestChips(n)`
-  puts the quest icon(s) in the profile `.proftags` (both `openPlayer` and `openSidePlayer`) as TAPPABLE buttons
-  (`data-questinfo` → a `.qinfo` popup with that quest's description + facts). Hudaifa won BOTH, so his profile shows the
+  puts a small ICON-ONLY tappable badge per quest in the profile `.proftags` (`.sqicon`, F2P gold square + 🐔; no text
+  label — owner's call) in both `openPlayer` and `openSidePlayer`; tapping (`data-questinfo`) opens a `.qinfo` popup with
+  that quest's full name, description + facts. Hudaifa won BOTH, so his profile shows the
   F2P and 🐔 icons. (Side quests are NOT in the trophy cabinet/`honours()` — owner wanted a single representation, just the
   two tappable icons, not a duplicate "Side quest" cabinet trophy.) A winner already in data.js
   (like Hudaifa) keeps their normal profile + the icon; a winner NOT in data.js gets a `side:true` stub profile. To ADD a

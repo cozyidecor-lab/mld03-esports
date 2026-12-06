@@ -535,7 +535,7 @@ const SIDE=[
 SIDE.forEach(q=>{if(!byName[q.winner])byName[q.winner]={n:q.winner,g:0,t:0,pt:0,ru:0,mt:0,side:true};});
 const questsWon=n=>SIDE.filter(q=>q.winner===n);
 function sideQuestChips(n){const w=questsWon(n);if(!w.length)return '';
-  return w.map(q=>`<button class="chip sqchip sq-${q.kind}" data-questinfo="${q.id}" title="${esc(q.name)} champion — tap for details">${q.kind==='f2p'?'<b>F2P</b>':q.icon} ${esc(q.chip)}</button>`).join('');}
+  return w.map(q=>`<button class="sqicon sq-${q.kind}" data-questinfo="${q.id}" aria-label="${esc(q.name)} champion — tap for details" title="${esc(q.name)} champion — tap for details">${q.kind==='f2p'?'F2P':q.icon}</button>`).join('');}
 // tap a side-quest icon (on a profile) → a little popup with that quest's description
 document.addEventListener('click',e=>{const b=e.target.closest('[data-questinfo]');if(!b)return;e.preventDefault();
   const q=SIDE.find(x=>x.id===b.dataset.questinfo);if(!q)return;
