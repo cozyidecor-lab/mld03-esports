@@ -263,9 +263,10 @@ a ₹125 loss by leaving (owner's call). Normal full-time wins always count (win
    (tours.js A:14 + top of Home). S14 Authentic log rows have no club except T-REX=Juventus (owner can send clubs later).
    S14 CO-OP DONE (Dec 2026): 36 teams, winner **Noob United** = Hudaifa & Raziq (`[14,"C",…,"Player Trophy"]`), runner-up
    **Odin** = Pranav CK & Diyan (`Runner-up`); 36 rows appended to `coop`; pt+1 for the two winners, ru+1 for the two
-   runners-up; home.js SEASON_NOW Co-op set `stage:'done'`; dor.js got the co-op CH rows (2/1). 5 NEW co-op-only players
+   runners-up; home.js SEASON_NOW Co-op set `stage:'done'`; dor.js got the co-op CH rows (2/1); poster added
+   (`images/tournaments/s14-coop-champions-hudaifa-raziq.jpg`, wired in tours.js `PHOTOS.C[14]`). 5 NEW co-op-only players
    added as names only (NOT in `players`, like S13's Flento/Najil): **Aman, Navaneeth, Muhammed, Abhiram, Ozcar** — owner
-   may want these spellings/membership confirmed. Co-op poster PENDING (owner will send; then add PHOTOS.C[14] in tours.js).
+   may want these spellings/membership confirmed.
    STILL PENDING: S14 Dream Team/Team Tour; add season-wide awards (seasonAwards) only when ALL four finish.
    Co-op S13 new players still only in Co-op (no individual stats): Najil, Rizan (NOT Razin), Flento, Mandhuu (Co-op "Adarsh",
    renamed; NOT the existing Adarsh). Co-op "Sahad" = Goal Wol ve; Karthik = Karthik G. Pranav S2: Italy row is Pranav, France

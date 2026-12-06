@@ -9,7 +9,7 @@
   const PHOTOS={
     T:{13:{winner:'images/tournaments/s13-team-champions-barcelona.jpg',runner:'images/tournaments/s13-team-runners-up-real-madrid.jpg'}},
     A:{13:{winner:'images/tournaments/s13-solo-authentic-champion-ashik.jpg'},14:{winner:'images/tournaments/s14-solo-authentic-champion-trex.jpg'}},
-    C:{13:{winner:'images/tournaments/s13-coop-champions-harris-siyan.jpg'}},
+    C:{13:{winner:'images/tournaments/s13-coop-champions-harris-siyan.jpg'},14:{winner:'images/tournaments/s14-coop-champions-hudaifa-raziq.jpg'}},
     D:{}
   };
   const st={T:{s:null,open:null},D:{s:null,open:null},A:{s:null,open:null},C:{s:null,open:null}};
