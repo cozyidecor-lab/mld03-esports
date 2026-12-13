@@ -325,7 +325,7 @@ function openPlayer(n){
     <div class="kv"><div class="tile red"><b>${p.g}</b><span>Goals</span></div><div class="tile"><b>${fmt(p.r)}</b><span>Avg rating</span></div><div class="tile"><b>${fmt(p.cs)}</b><span>Career score</span></div>
       <div class="tile"><b>${p.pt}</b><span>Trophies</span></div><div class="tile"><b>${p.ru}</b><span>Runner-up</span></div><div class="tile"><b>${p.mt}</b><span>As manager</span></div></div>
     <h2 class="sec" style="margin-top:8px">Overall performance <small>BY SEASON</small></h2>${perfChart(n)}
-    ${tro.length?`<h2 class="sec">Honours</h2><div class="chips">${tro.map(t=>`<span class="chip${/Trophy/.test(t[3])?' on':''}">S${t[0]} ${t[3]==='Player Trophy'?'Champion':t[3]==='Manager Trophy'?'Champion manager':t[3]} · ${TYPE[t[1]]}</span>`).join('')}</div>`:''}
+    ${tro.length?`<h2 class="sec">Honours</h2><div class="chips">${tro.map(t=>`<span class="chip${/Trophy/.test(t[3])?' on':''}">S${t[0]} ${t[3]==='Player Trophy'?'Champion':t[3]==='Manager Trophy'?'Champion manager':t[3]==='Manager Runner-up'?'Runner-up manager':t[3]} · ${TYPE[t[1]]}</span>`).join('')}</div>`:''}
     ${typeof matesHTML==='function'?matesHTML(n):''}
     <h2 class="sec">Season log</h2>${logTable(rows)}`;
   $('#sheetBody').classList.toggle('founder',n===FOUNDER);
@@ -423,6 +423,7 @@ const HON=[
   {k:'RU-D',label:'Runner-up · Solo Dream Team',sym:'#t-runner'},
   {k:'RU-A',label:'Runner-up · Solo Authentic',sym:'#t-runner'},
   {k:'RU-C',label:'Runner-up · Co-op',sym:'#t-runner'},
+  {k:'RU-MGR',label:'Runner-up · Team Tour',sym:'#t-runner',mgr:true},
 ];
 const honoursCache={};
 function honours(n){
@@ -430,7 +431,7 @@ function honours(n){
   const c={};const add=k=>c[k]=(c[k]||0)+1;
   if(n===GOAT)add('bdo');
   D.trophies.forEach(t=>{if(t[2]!==n)return;
-    if(t[3]==='Player Trophy')add(t[1]);else if(t[3]==='Manager Trophy')add('M');else if(t[3]==='Runner-up')add('RU-'+t[1]);});
+    if(t[3]==='Player Trophy')add(t[1]);else if(t[3]==='Manager Trophy')add('M');else if(t[3]==='Manager Runner-up')add('RU-MGR');else if(t[3]==='Runner-up')add('RU-'+t[1]);});
   D.awards.forEach(a=>{if(names(a[5]).includes(n))add('GB');if(names(a[3]).includes(n))add('GS');});
   SEASON_AW.forEach(a=>{if(names(a[5]).includes(n))add('SGB');if(names(a[3]).includes(n))add('SGS');});
   return honoursCache[n]=HON.filter(h=>c[h.k]).map(h=>({...h,n:c[h.k]}));

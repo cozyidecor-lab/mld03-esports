@@ -183,7 +183,13 @@ challenges).
   wins/runner-ups, never goals/ratings/awards. Rating = career score (Top Ratings formula). Season-level ones need the
   season final (S1–12 always; S13+ once `seasonAwards` has the season). d'Or editions: `editions` in evaluate (1st = S1–12).
   Co-op line-ups: `MLD_DATA.coop` [season, team, p1, p2] (end of data.js); only names in the database count.
-  Managers exist ONLY from Season 12 on (S1–11 had none). Only winning managers are recorded so far (Manager Trophy / finals.mg);
+  Managers exist ONLY from Season 12 on (S1–11 had none). Winning managers = `Manager Trophy` trophy rows / `finals.mg`
+  (honours key `M`, gold cup + "(As manager)"). RUNNER-UP managers (added Dec 2026) = `Manager Runner-up` trophy rows
+  (role string is distinct so every other reader's exact-match checks ignore it; honours key `RU-MGR`, silver `#t-runner`
+  medal + "(As manager)", hidden from mini-icons like other runner-ups, NOT counted in the player `ru`/`mt` tiles). Recorded
+  so far: S12 **Zainudheen** (Brazil), S13 **Shiyas** (Real Madrid) — derived from `managers[season,team,name]` for the
+  `finals.runner` team. When adding a new Team Tour, add the runner team's manager as a `[s,'T',name,'Manager Runner-up',…]`
+  trophy row too.
   Full S12 + S13 manager lists are in data.js (`MLD_DATA.managers`, appended at the end of the file). Owner may send full lists → add
   `managers:[[season,'Team','Name'],...]` to MLD_DATA; engine uses it for appearances and finals automatically.
   Tests: run the scenario script idea in the engine comments (all 14 owner scenarios passed).
